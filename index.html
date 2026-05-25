@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>質數判斷小工具</title>
+    <style>
+      :root {
+        --bg: #f4f7fb;
+        --card: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --primary: #2563eb;
+        --primary-hover: #1d4ed8;
+        --success: #059669;
+        --error: #dc2626;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+        background: linear-gradient(160deg, #eef2ff 0%, var(--bg) 100%);
+        color: var(--text);
+      }
+
+      .card {
+        width: min(92vw, 520px);
+        background: var(--card);
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: 1.7rem;
+      }
+
+      .description {
+        margin: 0 0 18px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .controls {
+        display: grid;
+        gap: 12px;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        font-size: 1rem;
+      }
+
+      input:focus {
+        outline: 2px solid #bfdbfe;
+        border-color: var(--primary);
+      }
+
+      button {
+        border: none;
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-size: 1rem;
+        font-weight: 700;
+        background: var(--primary);
+        color: white;
+        cursor: pointer;
+        transition: background 0.2s ease;
+      }
+
+      button:hover {
+        background: var(--primary-hover);
+      }
+
+      .result {
+        margin-top: 18px;
+        min-height: 24px;
+        font-weight: 600;
+      }
+
+      .result.success {
+        color: var(--success);
+      }
+
+      .result.error {
+        color: var(--error);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>質數判斷小工具</h1>
+      <p class="description">
+        請輸入一個正整數，按下按鈕後會立即告訴你這個數字是否為質數。
+      </p>
+
+      <section class="controls">
+        <label for="numberInput">輸入數字：</label>
+        <input id="numberInput" type="text" placeholder="例如：29" inputmode="numeric" />
+        <button id="checkBtn" type="button">檢查是否為質數</button>
+      </section>
+
+      <p id="result" class="result" aria-live="polite"></p>
+    </main>
+
+    <script>
+      const numberInput = document.getElementById("numberInput");
+      const checkBtn = document.getElementById("checkBtn");
+      const result = document.getElementById("result");
+
+      function isPrime(n) {
+        if (n < 2) {
+          return false;
+        }
+
+        for (let i = 2; i * i <= n; i++) {
+          if (n % i === 0) {
+            return false;
+          }
+        }
+
+        return true;
+      }
+
+      function showMessage(message, type) {
+        result.textContent = message;
+        result.className = `result ${type}`;
+      }
+
+      checkBtn.addEventListener("click", () => {
+        const rawValue = numberInput.value.trim();
+
+        if (rawValue === "") {
+          showMessage("請先輸入一個數字。", "error");
+          return;
+        }
+
+        if (!/^\d+$/.test(rawValue)) {
+          showMessage("輸入格式錯誤，請輸入正整數。", "error");
+          return;
+        }
+
+        const number = Number(rawValue);
+
+        if (number < 2) {
+          showMessage("請輸入大於或等於 2 的整數。", "error");
+          return;
+        }
+
+        if (isPrime(number)) {
+          showMessage(`${number} 是質數。`, "success");
+        } else {
+          showMessage(`${number} 不是質數。`, "error");
+        }
+      });
+    </script>
+  </body>
+</html>
